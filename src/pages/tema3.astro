@@ -1,0 +1,137 @@
+---
+// Tema 5
+---
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tema 5: Motorreductores DC</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f4f6f8; }
+      h1, h2 { color: #1a3d6d; }
+      .retro { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid #1a3d6d; }
+      .pregunta { background: white; padding: 15px 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+      .pregunta p { font-weight: bold; margin-top: 0; }
+      label { display: block; margin: 5px 0; cursor: pointer; }
+      button { background: #1a3d6d; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 6px; cursor: pointer; margin-top: 10px; }
+      button:hover { background: #0f2a4d; }
+      .volver { display: inline-block; margin-bottom: 20px; color: #1a3d6d; text-decoration: none; font-weight: bold; }
+      #mensaje { margin-top: 15px; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <a href="/" class="volver">← Volver al menú</a>
+    <h1>Tema 5: Motorreductores DC</h1>
+
+    <div class="retro">
+      <h2>📚 Retroalimentación</h2>
+      <p><strong>¿Qué es un motor DC?</strong> Es un motor eléctrico que funciona con corriente directa y transforma la energía eléctrica en movimiento.</p>
+      <p><strong>¿Qué es un motorreductor?</strong> Es un conjunto formado por un motor eléctrico y una caja de engranajes que permite reducir la velocidad y aumentar la fuerza de giro.</p>
+      <p><strong>¿Qué son los engranajes?</strong> Son piezas que trabajan juntas para transmitir el movimiento y modificar la velocidad y fuerza del motor.</p>
+      <p><strong>¿Qué significa RPM?</strong> Significa revoluciones por minuto. Indica cuántas vueltas realiza un motor en un minuto.</p>
+      <p><strong>¿Qué es el torque?</strong> Es la fuerza de giro que puede ejercer un motor.</p>
+      <p><strong>Diferencia entre motor DC y motorreductor:</strong> Motor DC (mayor velocidad, menor fuerza de giro). Motorreductor (menor velocidad, mayor fuerza de giro).</p>
+    </div>
+
+    <h2>📝 Preguntas de repaso</h2>
+    <form id="examenForm">
+      <!-- Pregunta 30 -->
+      <div class="pregunta">
+        <p>30. ¿Qué significa DC?</p>
+        <label><input type="radio" name="p30" value="A" required /> A) Corriente directa.</label>
+        <label><input type="radio" name="p30" value="B" /> B) Corriente alterna.</label>
+        <label><input type="radio" name="p30" value="C" /> C) Control digital.</label>
+        <label><input type="radio" name="p30" value="D" /> D) Dirección de corriente.</label>
+      </div>
+      <!-- Pregunta 31 -->
+      <div class="pregunta">
+        <p>31. ¿Qué es un motorreductor?</p>
+        <label><input type="radio" name="p31" value="A" required /> A) Una tarjeta electrónica.</label>
+        <label><input type="radio" name="p31" value="B" /> B) Un motor combinado con engranajes.</label>
+        <label><input type="radio" name="p31" value="C" /> C) Un sensor de distancia.</label>
+        <label><input type="radio" name="p31" value="D" /> D) Una batería recargable.</label>
+      </div>
+      <!-- Pregunta 32 -->
+      <div class="pregunta">
+        <p>32. ¿Para qué sirven los engranajes del motorreductor?</p>
+        <label><input type="radio" name="p32" value="A" required /> A) Para producir luz.</label>
+        <label><input type="radio" name="p32" value="B" /> B) Para almacenar energía.</label>
+        <label><input type="radio" name="p32" value="C" /> C) Para reducir la velocidad y aumentar la fuerza.</label>
+        <label><input type="radio" name="p32" value="D" /> D) Para medir voltaje.</label>
+      </div>
+      <!-- Pregunta 33 -->
+      <div class="pregunta">
+        <p>33. ¿Qué significa RPM?</p>
+        <label><input type="radio" name="p33" value="A" required /> A) Revoluciones por minuto.</label>
+        <label><input type="radio" name="p33" value="B" /> B) Resistencia por motor.</label>
+        <label><input type="radio" name="p33" value="C" /> C) Reducción por movimiento.</label>
+        <label><input type="radio" name="p33" value="D" /> D) Rotación por medición.</label>
+      </div>
+      <!-- Pregunta 34 -->
+      <div class="pregunta">
+        <p>34. ¿Qué indica la velocidad de un motor en RPM?</p>
+        <label><input type="radio" name="p34" value="A" required /> A) Su temperatura.</label>
+        <label><input type="radio" name="p34" value="B" /> B) Su consumo eléctrico.</label>
+        <label><input type="radio" name="p34" value="C" /> C) Su fuerza de giro.</label>
+        <label><input type="radio" name="p34" value="D" /> D) Cuántas vueltas realiza en un minuto.</label>
+      </div>
+      <!-- Pregunta 35 -->
+      <div class="pregunta">
+        <p>35. ¿Qué es el torque?</p>
+        <label><input type="radio" name="p35" value="A" required /> A) La velocidad del motor.</label>
+        <label><input type="radio" name="p35" value="B" /> B) La fuerza de giro del motor.</label>
+        <label><input type="radio" name="p35" value="C" /> C) El voltaje de la batería.</label>
+        <label><input type="radio" name="p35" value="D" /> D) La resistencia eléctrica.</label>
+      </div>
+      <!-- Pregunta 36 -->
+      <div class="pregunta">
+        <p>36. ¿Qué sucede cuando colocamos una caja reductora?</p>
+        <label><input type="radio" name="p36" value="A" required /> A) El motor deja de funcionar.</label>
+        <label><input type="radio" name="p36" value="B" /> B) Aumenta la velocidad y disminuye la fuerza.</label>
+        <label><input type="radio" name="p36" value="C" /> C) Disminuye la velocidad y aumenta la fuerza de giro.</label>
+        <label><input type="radio" name="p36" value="D" /> D) El motor se convierte en un sensor.</label>
+      </div>
+      <!-- Pregunta 37 -->
+      <div class="pregunta">
+        <p>37. ¿Cuál tiene mayor velocidad de giro, según el material estudiado?</p>
+        <label><input type="radio" name="p37" value="A" required /> A) El motor DC sin caja reductora.</label>
+        <label><input type="radio" name="p37" value="B" /> B) El motorreductor.</label>
+        <label><input type="radio" name="p37" value="C" /> C) Ambos tienen siempre la misma velocidad.</label>
+        <label><input type="radio" name="p37" value="D" /> D) Ninguno puede girar.</label>
+      </div>
+
+      <button type="submit">Enviar respuestas del Tema 5</button>
+    </form>
+    <div id="mensaje"></div>
+
+    <script>
+      const form = document.getElementById('examenForm');
+      const mensaje = document.getElementById('mensaje');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const respuestas = Object.fromEntries(formData);
+        
+        // Aquí pondremos la URL de tu backend en Render más adelante
+        const BACKEND_URL = 'http://localhost:3000/guardar'; 
+        
+        mensaje.textContent = 'Enviando...';
+        try {
+          const res = await fetch(BACKEND_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ alumno: 'Estudiante', tema: 'Tema 5', respuestas })
+          });
+          if (res.ok) {
+            mensaje.textContent = '✅ Respuestas guardadas correctamente.';
+            mensaje.style.color = 'green';
+            form.reset();
+          }
+        } catch (err) {
+          mensaje.textContent = '❌ Error al conectar con el servidor.';
+          mensaje.style.color = 'red';
+        }
+      });
+    </script>
+  </body>
+</html>

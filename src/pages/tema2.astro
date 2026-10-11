@@ -1,0 +1,135 @@
+---
+// Tema 4
+---
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tema 4: Multímetro</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f4f6f8; }
+      h1, h2 { color: #1a3d6d; }
+      .retro { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid #1a3d6d; }
+      .pregunta { background: white; padding: 15px 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+      .pregunta p { font-weight: bold; margin-top: 0; }
+      label { display: block; margin: 5px 0; cursor: pointer; }
+      button { background: #1a3d6d; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 6px; cursor: pointer; margin-top: 10px; }
+      button:hover { background: #0f2a4d; }
+      .volver { display: inline-block; margin-bottom: 20px; color: #1a3d6d; text-decoration: none; font-weight: bold; }
+      #mensaje { margin-top: 15px; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <a href="/" class="volver">← Volver al menú</a>
+    <h1>Tema 4: Multímetro</h1>
+
+    <div class="retro">
+      <h2>📚 Retroalimentación</h2>
+      <p><strong>¿Qué es un multímetro?</strong> Es una herramienta que permite medir diferentes magnitudes eléctricas, como voltaje, corriente y resistencia.</p>
+      <p><strong>Tipos de multímetro:</strong> Digital (muestra los resultados mediante números en una pantalla). Analógico (muestra los resultados mediante una aguja).</p>
+      <p><strong>Conectores inferiores:</strong> COM (aquí conectamos la punta negra). VΩ (aquí conectamos la punta roja para medir voltaje, resistencia y otras funciones). 10A (se utiliza para medir corrientes elevadas).</p>
+      <p><strong>Botones principales:</strong> SEL (seleccionar funciones alternativas). REL (mediciones relativas). HOLD (mantiene fijo el número en pantalla). Iluminación (ver la pantalla en lugares oscuros).</p>
+    </div>
+
+    <h2>📝 Preguntas de repaso</h2>
+    <form id="examenForm">
+      <!-- Pregunta 22 -->
+      <div class="pregunta">
+        <p>22. ¿Para qué sirve el multímetro?</p>
+        <label><input type="radio" name="p22" value="A" required /> A) Para soldar cables.</label>
+        <label><input type="radio" name="p22" value="B" /> B) Para medir magnitudes eléctricas.</label>
+        <label><input type="radio" name="p22" value="C" /> C) Para programar robots.</label>
+        <label><input type="radio" name="p22" value="D" /> D) Para fabricar motores.</label>
+      </div>
+      <!-- Pregunta 23 -->
+      <div class="pregunta">
+        <p>23. ¿Qué tipo de multímetro utiliza una pantalla con números?</p>
+        <label><input type="radio" name="p23" value="A" required /> A) Analógico.</label>
+        <label><input type="radio" name="p23" value="B" /> B) Mecánico.</label>
+        <label><input type="radio" name="p23" value="C" /> C) Digital.</label>
+        <label><input type="radio" name="p23" value="D" /> D) Manual.</label>
+      </div>
+      <!-- Pregunta 24 -->
+      <div class="pregunta">
+        <p>24. ¿Qué tipo de multímetro utiliza una aguja?</p>
+        <label><input type="radio" name="p24" value="A" required /> A) Digital.</label>
+        <label><input type="radio" name="p24" value="B" /> B) Analógico.</label>
+        <label><input type="radio" name="p24" value="C" /> C) Automático.</label>
+        <label><input type="radio" name="p24" value="D" /> D) Electrónico USB.</label>
+      </div>
+      <!-- Pregunta 25 -->
+      <div class="pregunta">
+        <p>25. ¿Dónde conectamos la punta negra del multímetro?</p>
+        <label><input type="radio" name="p25" value="A" required /> A) En 10A.</label>
+        <label><input type="radio" name="p25" value="B" /> B) En VΩ.</label>
+        <label><input type="radio" name="p25" value="C" /> C) En COM.</label>
+        <label><input type="radio" name="p25" value="D" /> D) En 5V.</label>
+      </div>
+      <!-- Pregunta 26 -->
+      <div class="pregunta">
+        <p>26. ¿Dónde conectamos la punta roja para medir voltaje y resistencia?</p>
+        <label><input type="radio" name="p26" value="A" required /> A) En COM.</label>
+        <label><input type="radio" name="p26" value="B" /> B) En VΩ.</label>
+        <label><input type="radio" name="p26" value="C" /> C) En GND.</label>
+        <label><input type="radio" name="p26" value="D" /> D) En USB.</label>
+      </div>
+      <!-- Pregunta 27 -->
+      <div class="pregunta">
+        <p>27. ¿Para qué sirve la entrada 10A?</p>
+        <label><input type="radio" name="p27" value="A" required /> A) Para medir corrientes elevadas.</label>
+        <label><input type="radio" name="p27" value="B" /> B) Para conectar Arduino.</label>
+        <label><input type="radio" name="p27" value="C" /> C) Para medir únicamente temperatura.</label>
+        <label><input type="radio" name="p27" value="D" /> D) Para encender un LED.</label>
+      </div>
+      <!-- Pregunta 28 -->
+      <div class="pregunta">
+        <p>28. ¿Qué función tiene el botón HOLD?</p>
+        <label><input type="radio" name="p28" value="A" required /> A) Reiniciar el multímetro.</label>
+        <label><input type="radio" name="p28" value="B" /> B) Cambiar la batería.</label>
+        <label><input type="radio" name="p28" value="C" /> C) Mantener fijo el valor de la pantalla.</label>
+        <label><input type="radio" name="p28" value="D" /> D) Aumentar el voltaje.</label>
+      </div>
+      <!-- Pregunta 29 -->
+      <div class="pregunta">
+        <p>29. ¿Qué función tiene el botón SEL?</p>
+        <label><input type="radio" name="p29" value="A" required /> A) Apagar el multímetro.</label>
+        <label><input type="radio" name="p29" value="B" /> B) Seleccionar funciones alternativas.</label>
+        <label><input type="radio" name="p29" value="C" /> C) Medir temperatura únicamente.</label>
+        <label><input type="radio" name="p29" value="D" /> D) Reiniciar el instrumento.</label>
+      </div>
+
+      <button type="submit">Enviar respuestas del Tema 4</button>
+    </form>
+    <div id="mensaje"></div>
+
+    <script>
+      const form = document.getElementById('examenForm');
+      const mensaje = document.getElementById('mensaje');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const respuestas = Object.fromEntries(formData);
+        
+        // Aquí pondremos la URL de tu backend en Render más adelante
+        const BACKEND_URL = 'http://localhost:3000/guardar'; 
+        
+        mensaje.textContent = 'Enviando...';
+        try {
+          const res = await fetch(BACKEND_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ alumno: 'Estudiante', tema: 'Tema 4', respuestas })
+          });
+          if (res.ok) {
+            mensaje.textContent = '✅ Respuestas guardadas correctamente.';
+            mensaje.style.color = 'green';
+            form.reset();
+          }
+        } catch (err) {
+          mensaje.textContent = '❌ Error al conectar con el servidor.';
+          mensaje.style.color = 'red';
+        }
+      });
+    </script>
+  </body>
+</html>

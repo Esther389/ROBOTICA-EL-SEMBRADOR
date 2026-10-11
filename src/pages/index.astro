@@ -1,68 +1,26 @@
 ---
-// Lógica del servidor
+// Menú principal
 ---
-
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Examen de Robótica</title>
+    <title>Curso de Robótica - Menú</title>
     <style>
-      body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #f4f6f8; }
+      body { font-family: Arial, sans-serif; text-align: center; background: #f4f6f8; padding: 50px; }
       h1 { color: #1a3d6d; }
-      .pregunta { background: white; padding: 15px 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-      .pregunta p { font-weight: bold; margin-top: 0; }
-      label { display: block; margin: 5px 0; cursor: pointer; }
-      button { background: #1a3d6d; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 6px; cursor: pointer; }
-      button:hover { background: #0f2a4d; }
-      #mensaje { margin-top: 15px; font-weight: bold; }
+      .menu { display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: 0 auto; }
+      a { background: white; padding: 15px; text-decoration: none; color: #1a3d6d; font-weight: bold; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: 0.3s; }
+      a:hover { background: #1a3d6d; color: white; }
     </style>
   </head>
   <body>
-    <h1>🤖 Examen de Robótica</h1>
-    <form id="examenForm">
-      <div class="pregunta">
-        <p>1. ¿Qué es un actuador?</p>
-        <label><input type="radio" name="p1" value="A" required /> A) Un sensor que mide la luz</label>
-        <label><input type="radio" name="p1" value="B" /> B) Un dispositivo que convierte energía en movimiento</label>
-        <label><input type="radio" name="p1" value="C" /> C) Un tipo de batería</label>
-      </div>
-      <div class="pregunta">
-        <p>2. ¿Cuál de estos es un sensor?</p>
-        <label><input type="radio" name="p2" value="A" required /> A) Motor DC</label>
-        <label><input type="radio" name="p2" value="B" /> B) Servomotor</label>
-        <label><input type="radio" name="p2" value="C" /> C) Sensor ultrasónico</label>
-      </div>
-      <button type="submit">Enviar respuestas</button>
-    </form>
-    <div id="mensaje"></div>
-
-    <script>
-      const form = document.getElementById('examenForm');
-      const mensaje = document.getElementById('mensaje');
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const formData = new FormData(form);
-        const respuestas = Object.fromEntries(formData);
-        // La URL del backend la cambiaremos más adelante
-        const BACKEND_URL = 'http://localhost:3000/guardar'; 
-        mensaje.textContent = 'Enviando...';
-        try {
-          const res = await fetch(BACKEND_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ alumno: 'Alumno Demo', respuestas })
-          });
-          if (res.ok) {
-            mensaje.textContent = '✅ Respuestas guardadas';
-            mensaje.style.color = 'green';
-            form.reset();
-          }
-        } catch (err) {
-          mensaje.textContent = '❌ Error al conectar con el servidor';
-          mensaje.style.color = 'red';
-        }
-      });
-    </script>
+    <h1>🤖 Curso de Robótica</h1>
+    <p>Selecciona un tema para estudiar y responder el examen:</p>
+    <div class="menu">
+      <a href="/tema1">Tema 1: Introducción a la Robótica</a>
+      <a href="/tema4">Tema 2: Multímetro</a>
+      <a href="/tema5">Tema 3: Motorreductores DC</a>
+    </div>
   </body>
 </html>
