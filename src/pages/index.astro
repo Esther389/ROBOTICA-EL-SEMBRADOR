@@ -10,24 +10,21 @@
       body {
         margin: 0;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        /* Imagen de fondo con capa azul semitransparente */
         background-image: linear-gradient(rgba(13, 71, 161, 0.75), rgba(13, 71, 161, 0.75)), url('/fondo.jpg');
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
-        height: 100vh;
+        min-height: 100vh;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         text-align: center;
         color: white;
+        padding: 20px 0;
       }
       h1 { font-size: 3em; margin-bottom: 40px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-      
-      .menu { display: flex; flex-direction: column; gap: 20px; width: 90%; max-width: 400px; }
-      
-      /* Estilo de los botones transparentes (Efecto Cristal) */
+      .menu { display: flex; flex-direction: column; gap: 15px; width: 90%; max-width: 400px; }
       a { 
         background: rgba(255, 255, 255, 0.15); 
         backdrop-filter: blur(10px); 
@@ -42,22 +39,11 @@
         transition: all 0.3s ease; 
         box-shadow: 0 4px 6px rgba(0,0,0,0.2); 
       }
-      a:hover { 
-        background: rgba(255, 255, 255, 0.3); 
-        transform: scale(1.03); 
-      }
-      
-      /* Encabezado con los datos de la fundación */
+      a:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.03); }
       .header-info { 
-        position: absolute; 
-        top: 20px; 
-        right: 20px; 
-        text-align: right; 
-        background: rgba(255,255,255,0.85); 
-        padding: 10px 15px; 
-        border-radius: 8px; 
-        color: #0d47a1; 
-        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        position: absolute; top: 20px; right: 20px; text-align: right; 
+        background: rgba(255,255,255,0.85); padding: 10px 15px; 
+        border-radius: 8px; color: #0d47a1; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
       }
       .header-info h3 { margin: 0; font-size: 1em; }
       .header-info p { margin: 2px 0 0; font-size: 0.8em; }
@@ -72,9 +58,13 @@
     <h1>CURSO DE ROBÓTICA</h1>
     
     <div class="menu">
-      <a href="/tema1">Introducción a la Robótica</a>
-      <a href="/tema2">Electrónica Básica</a>
-      <a href="/tema3">Guía Básica para Soldar</a>
+      <a href="/tema1">Introducción</a>
+      <a href="/tema2">Electrónica</a>
+      <a href="/tema3"> Soldadura Básica</a>
+      <a href="/tema4"> Multímetro</a>
+      <a href="/tema5">Motorreductores</a>
+      <a href="/tema6"> Driver L298N y Arduino</a>
+      <a href="/tema7"> Programación y PWM</a>
     </div>
   </body>
 </html>

@@ -1,0 +1,117 @@
+---
+// Tema 6
+---
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Driver L298N - Fundación El Sembrador</title>
+    <style>
+      /* (Mismo CSS que el Tema 4) */
+      body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%); min-height: 100vh; }
+      .header-info { text-align: right; margin-bottom: 20px; padding: 10px; background: rgba(255,255,255,0.7); border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+      .header-info h3 { margin: 0; color: #0d47a1; font-size: 1.1em; }
+      .header-info p { margin: 2px 0 0; color: #1565c0; font-size: 0.9em; }
+      h1, h2 { color: #0d47a1; text-align: center; }
+      .retro { background: white; padding: 20px; border-radius: 12px; margin-bottom: 25px; border-left: 6px solid #1976d2; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+      .pregunta { background: white; padding: 20px; margin-bottom: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+      .pregunta p { font-weight: bold; margin-top: 0; color: #333; font-size: 1.05em; }
+      label { display: block; margin: 8px 0; cursor: pointer; padding: 5px; border-radius: 5px; }
+      label:hover { background: #f0f4ff; }
+      .btn-ingresar { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 20px; border-radius: 8px; cursor: pointer; display: block; margin: 30px auto; width: 80%; font-weight: bold; box-shadow: 0 4px 6px rgba(25, 118, 210, 0.3); transition: background 0.3s; }
+      .btn-ingresar:hover { background: #1565c0; }
+      button[type="submit"] { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: bold; }
+      .volver { display: inline-block; margin-bottom: 20px; color: #0d47a1; text-decoration: none; font-weight: bold; }
+      #mensaje { margin-top: 20px; font-weight: bold; text-align: center; font-size: 1.2em; }
+      #puntaje { text-align: center; font-size: 1.5em; font-weight: bold; color: #0d47a1; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.8); border-radius: 10px; display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="header-info"><h3>FUNDACION EL SEMBRADOR</h3><p>Univ. Quispe Pacci Esther</p></div>
+    <a href="/" class="volver">← Volver al menú</a>
+    <h1>Driver L298N</h1>
+
+    <div id="pantallaTeoria">
+      <div class="retro">
+        <h2> Retroalimentación</h2>
+        <p><strong>¿Qué es el L298N?</strong> Es un módulo (driver) que permite controlar la dirección y velocidad de 2 motores DC de forma independiente.</p>
+        <p><strong>Especificaciones:</strong> Voltaje 5V - 35V DC, Corriente máxima 4 Amperios, controla 2 motores.</p>
+        <p><strong>Borneras azules:</strong> Aquí se conectan los motores (Motor A y Motor B).</p>
+        <p><strong>Alimentación (+12V, GND, +5V):</strong> El +12V es para la batería, GND es el negativo, y +5V es una salida (¡NUNCA metas batería aquí!).</p>
+      </div>
+      <p style="text-align: center; color: #d32f2f; font-weight: bold; margin-top: 20px;">⚠️ Al entrar al repaso, ya no podrás volver a esta pantalla.</p>
+      <button class="btn-ingresar" onclick="mostrarExamen()">Ingresar al Repaso</button>
+    </div>
+
+    <div id="pantallaExamen" style="display: none;">
+      <h2> EXAMEN </h2>
+      <form id="examenForm">
+        <div class="pregunta">
+          <p>1. ¿Cuántos motores puede controlar el módulo L298N de forma independiente?</p>
+          <label><input type="radio" name="p1" value="A" required /> A) 1 motor.</label>
+          <label><input type="radio" name="p1" value="B" /> B) 2 motores.</label>
+          <label><input type="radio" name="p1" value="C" /> C) 4 motores.</label>
+          <label><input type="radio" name="p1" value="D" /> D) 8 motores.</label>
+        </div>
+        <div class="pregunta">
+          <p>2. ¿Qué significa la palabra "Driver" en electrónica?</p>
+          <label><input type="radio" name="p2" value="A" required /> A) Motor.</label>
+          <label><input type="radio" name="p2" value="B" /> B) Batería.</label>
+          <label><input type="radio" name="p2" value="C" /> C) Controlador.</label>
+          <label><input type="radio" name="p2" value="D" /> D) Sensor.</label>
+        </div>
+        <div class="pregunta">
+          <p>3. ¿Dónde se conectan los cables de los motores en el L298N?</p>
+          <label><input type="radio" name="p3" value="A" required /> A) En los pines digitales.</label>
+          <label><input type="radio" name="p3" value="B" /> B) En las borneras azules de Motor A y Motor B.</label>
+          <label><input type="radio" name="p3" value="C" /> C) En el pin +5V.</label>
+          <label><input type="radio" name="p3" value="D" /> D) En el botón de encendido.</label>
+        </div>
+        <div class="pregunta">
+          <p>4. ¿Qué pasa si conectas una batería en el pin +5V del L298N?</p>
+          <label><input type="radio" name="p4" value="A" required /> A) El motor gira más rápido.</label>
+          <label><input type="radio" name="p4" value="B" /> B) Se puede quemar el módulo, porque es una salida y no una entrada.</label>
+          <label><input type="radio" name="p4" value="C" /> C) Nada, es seguro.</label>
+          <label><input type="radio" name="p4" value="D" /> D) Se carga la batería.</label>
+        </div>
+        <button type="submit">Enviar y Calcular Puntaje</button>
+      </form>
+    </div>
+    
+    <div id="mensaje"></div>
+    <div id="puntaje"></div>
+
+    <script is:inline>
+      function mostrarExamen() {
+        document.getElementById('pantallaTeoria').style.display = 'none';
+        document.getElementById('pantallaExamen').style.display = 'block';
+        window.scrollTo(0, 0);
+      }
+      const respuestasCorrectas = { p1: 'B', p2: 'C', p3: 'B', p4: 'B' };
+      const form = document.getElementById('examenForm');
+      const mensaje = document.getElementById('mensaje');
+      const puntajeDiv = document.getElementById('puntaje');
+      
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const respuestasAlumno = Object.fromEntries(new FormData(form));
+        let correctas = 0;
+        for (const [p, c] of Object.entries(respuestasCorrectas)) { if (respuestasAlumno[p] === c) correctas++; }
+        const notaFinal = (correctas / Object.keys(respuestasCorrectas).length) * 20;
+        
+        puntajeDiv.style.display = 'block';
+        puntajeDiv.textContent = `🎯 Puntaje: ${correctas} correctas. Nota: ${notaFinal.toFixed(1)} / 20`;
+        
+        mensaje.textContent = 'Enviando...';
+        try {
+          const res = await fetch('https://backend-robotica.onrender.com/guardar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ alumno: 'Estudiante', tema: 'Tema 6', respuestas: respuestasAlumno, nota: notaFinal })
+          });
+          if (res.ok) { mensaje.textContent = 'Respuestas guardadas.'; mensaje.style.color = 'green'; form.reset(); }
+        } catch (err) { mensaje.textContent = 'Error al guardar.'; mensaje.style.color = 'red'; }
+      });
+    </script>
+  </body>
+</html>
