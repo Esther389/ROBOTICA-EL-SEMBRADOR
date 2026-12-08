@@ -13,16 +13,17 @@
       .header-info p { margin: 2px 0 0; color: #1565c0; font-size: 0.9em; }
       h1, h2 { color: #0d47a1; text-align: center; }
       .retro { background: white; padding: 20px; border-radius: 12px; margin-bottom: 25px; border-left: 6px solid #1976d2; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
-      .pregunta { background: white; padding: 20px; margin-bottom: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: transform 0.2s; }
-      .pregunta:hover { transform: translateY(-2px); }
+      .pregunta { background: white; padding: 20px; margin-bottom: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
       .pregunta p { font-weight: bold; margin-top: 0; color: #333; font-size: 1.05em; }
-      label { display: block; margin: 8px 0; cursor: pointer; padding: 5px; border-radius: 5px; transition: background 0.2s; }
+      label { display: block; margin: 8px 0; cursor: pointer; padding: 5px; border-radius: 5px; }
       label:hover { background: #f0f4ff; }
-      button { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: bold; box-shadow: 0 4px 6px rgba(25, 118, 210, 0.3); transition: background 0.3s; }
+      button { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: bold; }
       button:hover { background: #1565c0; }
       .volver { display: inline-block; margin-bottom: 20px; color: #0d47a1; text-decoration: none; font-weight: bold; }
       #mensaje { margin-top: 20px; font-weight: bold; text-align: center; font-size: 1.2em; }
       #puntaje { text-align: center; font-size: 1.5em; font-weight: bold; color: #0d47a1; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.8); border-radius: 10px; display: none; }
+      .btn-advertencia { background: #d32f2f !important; font-size: 20px !important; }
+      .btn-advertencia:hover { background: #b71c1c !important; }
     </style>
   </head>
   <body>
@@ -36,82 +37,93 @@
 
     <div class="retro">
       <h2>📚 Retroalimentación</h2>
-      <p><strong>¿Qué es la electrónica?</strong> Es la rama de la física que estudia y trabaja con componentes y circuitos eléctricos para controlar la electricidad y producir diferentes funciones.</p>
-      <p><strong>¿Qué es la energía?</strong> Es la capacidad que tienen los objetos o sustancias para realizar un trabajo o producir cambios.</p>
-      <p><strong>¿Qué es un protoboard?</strong> Es una placa con pequeños orificios que permite armar y probar circuitos electrónicos sin necesidad de soldar.</p>
-      <p><strong>¿Qué es un LED?</strong> Es un componente electrónico que emite luz cuando pasa corriente eléctrica a través de él. (Ánodo +, Cátodo -).</p>
-      <p><strong>¿Qué es una resistencia eléctrica?</strong> Es un componente que se opone al paso de la corriente eléctrica. Su unidad es el ohmio (Ω).</p>
+      <p><strong>¿Qué es la electrónica?</strong> Es la rama de la física que estudia y trabaja con componentes y circuitos eléctricos.</p>
+      <p><strong>¿Qué es la energía?</strong> Es la capacidad que tienen los objetos para realizar un trabajo o producir cambios.</p>
+      <p><strong>¿Qué es un protoboard?</strong> Es una placa con orificios que permite armar y probar circuitos sin soldar.</p>
+      <p><strong>¿Qué es un LED?</strong> Es un componente que emite luz cuando pasa corriente. (Ánodo +, Cátodo -).</p>
+      <p><strong>¿Qué es una resistencia?</strong> Es un componente que se opone al paso de la corriente. Su unidad es el ohmio (Ω).</p>
     </div>
 
-    <h2>📝 Preguntas de repaso</h2>
-    <form id="examenForm">
-      <div class="pregunta">
-        <p>9. ¿Qué estudia la electrónica?</p>
-        <label><input type="radio" name="p9" value="A" required /> A) Los animales.</label>
-        <label><input type="radio" name="p9" value="B" /> B) Los componentes y circuitos electrónicos.</label>
-        <label><input type="radio" name="p9" value="C" /> C) La agricultura.</label>
-        <label><input type="radio" name="p9" value="D" /> D) Los deportes.</label>
-      </div>
-      <div class="pregunta">
-        <p>10. ¿Qué es la energía?</p>
-        <label><input type="radio" name="p10" value="A" required /> A) La capacidad de realizar un trabajo o producir cambios.</label>
-        <label><input type="radio" name="p10" value="B" /> B) Un tipo de cable.</label>
-        <label><input type="radio" name="p10" value="C" /> C) Una herramienta de soldadura.</label>
-        <label><input type="radio" name="p10" value="D" /> D) Un componente de Arduino.</label>
-      </div>
-      <div class="pregunta">
-        <p>11. ¿Para qué sirve el protoboard?</p>
-        <label><input type="radio" name="p11" value="A" required /> A) Para soldar permanentemente los componentes.</label>
-        <label><input type="radio" name="p11" value="B" /> B) Para programar motores.</label>
-        <label><input type="radio" name="p11" value="C" /> C) Para armar y probar circuitos sin soldar.</label>
-        <label><input type="radio" name="p11" value="D" /> D) Para medir la velocidad.</label>
-      </div>
-      <div class="pregunta">
-        <p>12. ¿Qué significa LED?</p>
-        <label><input type="radio" name="p12" value="A" required /> A) Luz Electrónica Digital.</label>
-        <label><input type="radio" name="p12" value="B" /> B) Diodo Emisor de Luz.</label>
-        <label><input type="radio" name="p12" value="C" /> C) Dispositivo Eléctrico Directo.</label>
-        <label><input type="radio" name="p12" value="D" /> D) Diodo de Energía.</label>
-      </div>
-      <div class="pregunta">
-        <p>13. ¿Cuál es el terminal positivo de un LED?</p>
-        <label><input type="radio" name="p13" value="A" required /> A) Cátodo.</label>
-        <label><input type="radio" name="p13" value="B" /> B) GND.</label>
-        <label><input type="radio" name="p13" value="C" /> C) Ánodo.</label>
-        <label><input type="radio" name="p13" value="D" /> D) Tierra.</label>
-      </div>
-      <div class="pregunta">
-        <p>14. ¿Cuál es el terminal negativo de un LED?</p>
-        <label><input type="radio" name="p14" value="A" required /> A) Ánodo.</label>
-        <label><input type="radio" name="p14" value="B" /> B) Cátodo.</label>
-        <label><input type="radio" name="p14" value="C" /> C) VIN.</label>
-        <label><input type="radio" name="p14" value="D" /> D) 5V.</label>
-      </div>
-      <div class="pregunta">
-        <p>15. ¿Para qué sirve una resistencia eléctrica?</p>
-        <label><input type="radio" name="p15" value="A" required /> A) Para producir luz.</label>
-        <label><input type="radio" name="p15" value="B" /> B) Para generar movimiento.</label>
-        <label><input type="radio" name="p15" value="C" /> C) Para almacenar electricidad.</label>
-        <label><input type="radio" name="p15" value="D" /> D) Para limitar el paso de corriente eléctrica.</label>
-      </div>
-      <div class="pregunta">
-        <p>16. ¿En qué unidad se mide la resistencia eléctrica?</p>
-        <label><input type="radio" name="p16" value="A" required /> A) Voltios.</label>
-        <label><input type="radio" name="p16" value="B" /> B) Amperios.</label>
-        <label><input type="radio" name="p16" value="C" /> C) Ohmios.</label>
-        <label><input type="radio" name="p16" value="D" /> D) Metros.</label>
-      </div>
+    <div id="botonIngresar" style="text-align: center; margin-top: 30px;">
+      <p style="color: #d32f2f; font-weight: bold; margin-bottom: 15px;">⚠️ Advertencia: Una vez que ingreses al examen, no podrás volver atrás a ver la teoría.</p>
+      <button onclick="ingresarExamen()" class="btn-advertencia">Ingresar al Examen</button>
+    </div>
 
-      <button type="submit">Enviar y Calcular Puntaje</button>
-    </form>
+    <div id="contenedorExamen" style="display: none;">
+      <h2>📝 Preguntas de repaso</h2>
+      <form id="examenForm">
+        <div class="pregunta">
+          <p>9. ¿Qué estudia la electrónica?</p>
+          <label><input type="radio" name="p9" value="A" required /> A) Los animales.</label>
+          <label><input type="radio" name="p9" value="B" /> B) Los componentes y circuitos electrónicos.</label>
+          <label><input type="radio" name="p9" value="C" /> C) La agricultura.</label>
+          <label><input type="radio" name="p9" value="D" /> D) Los deportes.</label>
+        </div>
+        <div class="pregunta">
+          <p>10. ¿Qué es la energía?</p>
+          <label><input type="radio" name="p10" value="A" required /> A) La capacidad de realizar un trabajo o producir cambios.</label>
+          <label><input type="radio" name="p10" value="B" /> B) Un tipo de cable.</label>
+          <label><input type="radio" name="p10" value="C" /> C) Una herramienta de soldadura.</label>
+          <label><input type="radio" name="p10" value="D" /> D) Un componente de Arduino.</label>
+        </div>
+        <div class="pregunta">
+          <p>11. ¿Para qué sirve el protoboard?</p>
+          <label><input type="radio" name="p11" value="A" required /> A) Para soldar permanentemente los componentes.</label>
+          <label><input type="radio" name="p11" value="B" /> B) Para programar motores.</label>
+          <label><input type="radio" name="p11" value="C" /> C) Para armar y probar circuitos sin soldar.</label>
+          <label><input type="radio" name="p11" value="D" /> D) Para medir la velocidad.</label>
+        </div>
+        <div class="pregunta">
+          <p>12. ¿Qué significa LED?</p>
+          <label><input type="radio" name="p12" value="A" required /> A) Luz Electrónica Digital.</label>
+          <label><input type="radio" name="p12" value="B" /> B) Diodo Emisor de Luz.</label>
+          <label><input type="radio" name="p12" value="C" /> C) Dispositivo Eléctrico Directo.</label>
+          <label><input type="radio" name="p12" value="D" /> D) Diodo de Energía.</label>
+        </div>
+        <div class="pregunta">
+          <p>13. ¿Cuál es el terminal positivo de un LED?</p>
+          <label><input type="radio" name="p13" value="A" required /> A) Cátodo.</label>
+          <label><input type="radio" name="p13" value="B" /> B) GND.</label>
+          <label><input type="radio" name="p13" value="C" /> C) Ánodo.</label>
+          <label><input type="radio" name="p13" value="D" /> D) Tierra.</label>
+        </div>
+        <div class="pregunta">
+          <p>14. ¿Cuál es el terminal negativo de un LED?</p>
+          <label><input type="radio" name="p14" value="A" required /> A) Ánodo.</label>
+          <label><input type="radio" name="p14" value="B" /> B) Cátodo.</label>
+          <label><input type="radio" name="p14" value="C" /> C) VIN.</label>
+          <label><input type="radio" name="p14" value="D" /> D) 5V.</label>
+        </div>
+        <div class="pregunta">
+          <p>15. ¿Para qué sirve una resistencia eléctrica?</p>
+          <label><input type="radio" name="p15" value="A" required /> A) Para producir luz.</label>
+          <label><input type="radio" name="p15" value="B" /> B) Para generar movimiento.</label>
+          <label><input type="radio" name="p15" value="C" /> C) Para almacenar electricidad.</label>
+          <label><input type="radio" name="p15" value="D" /> D) Para limitar el paso de corriente eléctrica.</label>
+        </div>
+        <div class="pregunta">
+          <p>16. ¿En qué unidad se mide la resistencia eléctrica?</p>
+          <label><input type="radio" name="p16" value="A" required /> A) Voltios.</label>
+          <label><input type="radio" name="p16" value="B" /> B) Amperios.</label>
+          <label><input type="radio" name="p16" value="C" /> C) Ohmios.</label>
+          <label><input type="radio" name="p16" value="D" /> D) Metros.</label>
+        </div>
+
+        <button type="submit">Enviar y Calcular Puntaje</button>
+      </form>
+    </div>
+    
     <div id="mensaje"></div>
     <div id="puntaje"></div>
 
     <script>
-      const respuestasCorrectas = {
-        p9: 'B', p10: 'A', p11: 'C', p12: 'B',
-        p13: 'C', p14: 'B', p15: 'D', p16: 'C'
-      };
+      function ingresarExamen() {
+        document.getElementById('contenedorExamen').style.display = 'block';
+        document.getElementById('botonIngresar').style.display = 'none';
+        document.getElementById('contenedorExamen').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      const respuestasCorrectas = { p9: 'B', p10: 'A', p11: 'C', p12: 'B', p13: 'C', p14: 'B', p15: 'D', p16: 'C' };
       const form = document.getElementById('examenForm');
       const mensaje = document.getElementById('mensaje');
       const puntajeDiv = document.getElementById('puntaje');
