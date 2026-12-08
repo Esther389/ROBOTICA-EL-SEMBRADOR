@@ -1,5 +1,5 @@
 ---
-// Lógica del servidor
+// Tema 2
 ---
 <html lang="es">
   <head>
@@ -17,13 +17,13 @@
       .pregunta p { font-weight: bold; margin-top: 0; color: #333; font-size: 1.05em; }
       label { display: block; margin: 8px 0; cursor: pointer; padding: 5px; border-radius: 5px; }
       label:hover { background: #f0f4ff; }
-      button { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: bold; }
-      button:hover { background: #1565c0; }
+      .btn-ingresar { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 20px; border-radius: 8px; cursor: pointer; display: block; margin: 30px auto; width: 80%; font-weight: bold; box-shadow: 0 4px 6px rgba(25, 118, 210, 0.3); transition: background 0.3s; }
+      .btn-ingresar:hover { background: #1565c0; }
+      button[type="submit"] { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: bold; }
+      button[type="submit"]:hover { background: #1565c0; }
       .volver { display: inline-block; margin-bottom: 20px; color: #0d47a1; text-decoration: none; font-weight: bold; }
       #mensaje { margin-top: 20px; font-weight: bold; text-align: center; font-size: 1.2em; }
       #puntaje { text-align: center; font-size: 1.5em; font-weight: bold; color: #0d47a1; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.8); border-radius: 10px; display: none; }
-      .btn-advertencia { background: #d32f2f !important; font-size: 20px !important; }
-      .btn-advertencia:hover { background: #b71c1c !important; }
     </style>
   </head>
   <body>
@@ -35,21 +35,25 @@
     <a href="/" class="volver">← Volver al menú</a>
     <h1>🤖 Tema 2: Electrónica Básica</h1>
 
-    <div class="retro">
-      <h2>📚 Retroalimentación</h2>
-      <p><strong>¿Qué es la electrónica?</strong> Es la rama de la física que estudia y trabaja con componentes y circuitos eléctricos.</p>
-      <p><strong>¿Qué es la energía?</strong> Es la capacidad que tienen los objetos para realizar un trabajo o producir cambios.</p>
-      <p><strong>¿Qué es un protoboard?</strong> Es una placa con orificios que permite armar y probar circuitos sin soldar.</p>
-      <p><strong>¿Qué es un LED?</strong> Es un componente que emite luz cuando pasa corriente. (Ánodo +, Cátodo -).</p>
-      <p><strong>¿Qué es una resistencia?</strong> Es un componente que se opone al paso de la corriente. Su unidad es el ohmio (Ω).</p>
+    <!-- PANTALLA 1: RETROALIMENTACIÓN -->
+    <div id="pantallaTeoria">
+      <div class="retro">
+        <h2>📚 Retroalimentación</h2>
+        <p><strong>¿Qué es la electrónica?</strong> Es la rama de la física que estudia y trabaja con componentes y circuitos eléctricos.</p>
+        <p><strong>¿Qué es la energía?</strong> Es la capacidad que tienen los objetos para realizar un trabajo o producir cambios.</p>
+        <p><strong>¿Qué es un protoboard?</strong> Es una placa con orificios que permite armar y probar circuitos sin soldar.</p>
+        <p><strong>¿Qué es un LED?</strong> Es un componente que emite luz cuando pasa corriente. (Ánodo +, Cátodo -).</p>
+        <p><strong>¿Qué es una resistencia?</strong> Es un componente que se opone al paso de la corriente. Su unidad es el ohmio (Ω).</p>
+      </div>
+      
+      <p style="text-align: center; color: #d32f2f; font-weight: bold; margin-top: 20px;">
+        ⚠️ Al entrar al repaso, ya no podrás volver a esta pantalla.
+      </p>
+      <button class="btn-ingresar" onclick="mostrarExamen()">Ingresar al Repaso</button>
     </div>
 
-    <div id="botonIngresar" style="text-align: center; margin-top: 30px;">
-      <p style="color: #d32f2f; font-weight: bold; margin-bottom: 15px;">⚠️ Advertencia: Una vez que ingreses al examen, no podrás volver atrás a ver la teoría.</p>
-      <button onclick="ingresarExamen()" class="btn-advertencia">Ingresar al Examen</button>
-    </div>
-
-    <div id="contenedorExamen" style="display: none;">
+    <!-- PANTALLA 2: EXAMEN -->
+    <div id="pantallaExamen" style="display: none;">
       <h2>📝 Preguntas de repaso</h2>
       <form id="examenForm">
         <div class="pregunta">
@@ -117,10 +121,10 @@
     <div id="puntaje"></div>
 
     <script>
-      function ingresarExamen() {
-        document.getElementById('contenedorExamen').style.display = 'block';
-        document.getElementById('botonIngresar').style.display = 'none';
-        document.getElementById('contenedorExamen').scrollIntoView({ behavior: 'smooth' });
+      function mostrarExamen() {
+        document.getElementById('pantallaTeoria').style.display = 'none';
+        document.getElementById('pantallaExamen').style.display = 'block';
+        window.scrollTo(0, 0);
       }
 
       const respuestasCorrectas = { p9: 'B', p10: 'A', p11: 'C', p12: 'B', p13: 'C', p14: 'B', p15: 'D', p16: 'C' };

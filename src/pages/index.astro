@@ -9,10 +9,9 @@
     <style>
       body {
         margin: 0;
-        padding: 0;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        /* Aquí llamas a tu imagen de fondo. Asegúrate de que se llame fondo.jpg y esté en la carpeta public */
-        background-image: linear-gradient(rgba(13, 71, 161, 0.7), rgba(13, 71, 161, 0.7)), url('/fondo.jpg');
+        /* Asegúrate de tener una imagen llamada 'fondo.jpg' en la carpeta 'public' */
+        background-image: linear-gradient(rgba(13, 71, 161, 0.75), rgba(13, 71, 161, 0.75)), url('/fondo.jpg');
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
@@ -24,49 +23,12 @@
         text-align: center;
         color: white;
       }
-      h1 {
-        font-size: 3em;
-        margin-bottom: 10px;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-      }
-      p {
-        font-size: 1.2em;
-        margin-bottom: 40px;
-        text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
-      }
-      .menu {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-        width: 90%;
-        max-width: 400px;
-      }
-      a {
-        background: rgba(255, 255, 255, 0.9);
-        color: #0d47a1;
-        padding: 15px;
-        text-decoration: none;
-        font-weight: bold;
-        border-radius: 8px;
-        font-size: 1.1em;
-        transition: 0.3s;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-      }
-      a:hover {
-        background: #1976d2;
-        color: white;
-        transform: scale(1.05);
-      }
-      .header-info {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        text-align: right;
-        background: rgba(255,255,255,0.8);
-        padding: 10px 15px;
-        border-radius: 8px;
-        color: #0d47a1;
-      }
+      h1 { font-size: 3em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+      p { font-size: 1.2em; margin-bottom: 40px; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+      .menu { display: flex; flex-direction: column; gap: 15px; width: 90%; max-width: 400px; }
+      a { background: rgba(255, 255, 255, 0.9); color: #0d47a1; padding: 15px; text-decoration: none; font-weight: bold; border-radius: 8px; font-size: 1.1em; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+      a:hover { background: #1976d2; color: white; transform: scale(1.05); }
+      .header-info { position: absolute; top: 20px; right: 20px; text-align: right; background: rgba(255,255,255,0.85); padding: 10px 15px; border-radius: 8px; color: #0d47a1; }
       .header-info h3 { margin: 0; font-size: 1em; }
       .header-info p { margin: 2px 0 0; font-size: 0.8em; text-shadow: none; }
     </style>

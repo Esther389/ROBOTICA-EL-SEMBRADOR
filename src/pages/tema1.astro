@@ -1,35 +1,29 @@
 ---
-// Página principal
+// Tema 1
 ---
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fundación El Sembrador - Robótica</title>
+    <title>Tema 1: Introducción a la Robótica - Fundación El Sembrador</title>
     <style>
-      body {
-        margin: 0;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        background-image: linear-gradient(rgba(13, 71, 161, 0.75), rgba(13, 71, 161, 0.75)), url('/fondo.jpg');
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        color: white;
-      }
-      h1 { font-size: 3em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-      p { font-size: 1.2em; margin-bottom: 40px; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
-      .menu { display: flex; flex-direction: column; gap: 15px; width: 90%; max-width: 400px; }
-      a { background: rgba(255, 255, 255, 0.9); color: #0d47a1; padding: 15px; text-decoration: none; font-weight: bold; border-radius: 8px; font-size: 1.1em; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
-      a:hover { background: #1976d2; color: white; transform: scale(1.05); }
-      .header-info { position: absolute; top: 20px; right: 20px; text-align: right; background: rgba(255,255,255,0.85); padding: 10px 15px; border-radius: 8px; color: #0d47a1; }
-      .header-info h3 { margin: 0; font-size: 1em; }
-      .header-info p { margin: 2px 0 0; font-size: 0.8em; text-shadow: none; }
+      body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%); min-height: 100vh; }
+      .header-info { text-align: right; margin-bottom: 20px; padding: 10px; background: rgba(255,255,255,0.7); border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+      .header-info h3 { margin: 0; color: #0d47a1; font-size: 1.1em; }
+      .header-info p { margin: 2px 0 0; color: #1565c0; font-size: 0.9em; }
+      h1, h2 { color: #0d47a1; text-align: center; }
+      .retro { background: white; padding: 20px; border-radius: 12px; margin-bottom: 25px; border-left: 6px solid #1976d2; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+      .pregunta { background: white; padding: 20px; margin-bottom: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+      .pregunta p { font-weight: bold; margin-top: 0; color: #333; font-size: 1.05em; }
+      label { display: block; margin: 8px 0; cursor: pointer; padding: 5px; border-radius: 5px; }
+      label:hover { background: #f0f4ff; }
+      .btn-ingresar { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 20px; border-radius: 8px; cursor: pointer; display: block; margin: 30px auto; width: 80%; font-weight: bold; box-shadow: 0 4px 6px rgba(25, 118, 210, 0.3); transition: background 0.3s; }
+      .btn-ingresar:hover { background: #1565c0; }
+      button[type="submit"] { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: bold; }
+      button[type="submit"]:hover { background: #1565c0; }
+      .volver { display: inline-block; margin-bottom: 20px; color: #0d47a1; text-decoration: none; font-weight: bold; }
+      #mensaje { margin-top: 20px; font-weight: bold; text-align: center; font-size: 1.2em; }
+      #puntaje { text-align: center; font-size: 1.5em; font-weight: bold; color: #0d47a1; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.8); border-radius: 10px; display: none; }
     </style>
   </head>
   <body>
@@ -38,13 +32,139 @@
       <p>Univ. Quispe Pacci Esther</p>
     </div>
 
-    <h1>🤖 Curso de Robótica</h1>
-    <p>Selecciona un tema para estudiar y responder el examen:</p>
-    
-    <div class="menu">
-      <a href="/tema1">Tema 1: Introducción a la Robótica</a>
-      <a href="/tema2">Tema 2: Electrónica Básica</a>
-      <a href="/tema3">Tema 3: Guía Básica para Soldar</a>
+    <a href="/" class="volver">← Volver al menú</a>
+    <h1>🤖 Tema 1: Introducción a la Robótica</h1>
+
+    <!-- PANTALLA 1: RETROALIMENTACIÓN -->
+    <div id="pantallaTeoria">
+      <div class="retro">
+        <h2>📚 Retroalimentación</h2>
+        <p><strong>¿Qué es la robótica?</strong> Es la ciencia que estudia el diseño, construcción y programación de robots.</p>
+        <p><strong>¿Qué es un robot?</strong> Es una máquina programable que puede realizar una o varias tareas y ayudar al ser humano.</p>
+        <p><strong>¿Qué es Arduino?</strong> Es una plataforma electrónica de hardware y software libre que permite crear proyectos electrónicos mediante programación.</p>
+        <p><strong>¿Qué es Arduino UNO?</strong> Es una tarjeta electrónica que funciona como el cerebro de nuestro robot.</p>
+      </div>
+      
+      <p style="text-align: center; color: #d32f2f; font-weight: bold; margin-top: 20px;">
+        ⚠️ Al entrar al repaso, ya no podrás volver a esta pantalla.
+      </p>
+      <button class="btn-ingresar" onclick="mostrarExamen()">Ingresar al Repaso</button>
     </div>
+
+    <!-- PANTALLA 2: EXAMEN -->
+    <div id="pantallaExamen" style="display: none;">
+      <h2>📝 Preguntas de repaso</h2>
+      <form id="examenForm">
+        <div class="pregunta">
+          <p>1. ¿Qué estudia la robótica?</p>
+          <label><input type="radio" name="p1" value="A" required /> A) La fabricación de alimentos.</label>
+          <label><input type="radio" name="p1" value="B" /> B) El diseño, construcción y programación de robots.</label>
+          <label><input type="radio" name="p1" value="C" /> C) El funcionamiento de los automóviles.</label>
+          <label><input type="radio" name="p1" value="D" /> D) La fabricación de computadoras.</label>
+        </div>
+        <div class="pregunta">
+          <p>2. ¿Qué es un robot?</p>
+          <label><input type="radio" name="p2" value="A" required /> A) Una máquina programable que realiza tareas.</label>
+          <label><input type="radio" name="p2" value="B" /> B) Un cable eléctrico.</label>
+          <label><input type="radio" name="p2" value="C" /> C) Un componente que almacena energía.</label>
+          <label><input type="radio" name="p2" value="D" /> D) Un programa de computadora.</label>
+        </div>
+        <div class="pregunta">
+          <p>3. ¿Qué es Arduino?</p>
+          <label><input type="radio" name="p3" value="A" required /> A) Un tipo de batería.</label>
+          <label><input type="radio" name="p3" value="B" /> B) Una herramienta para soldar.</label>
+          <label><input type="radio" name="p3" value="C" /> C) Una plataforma electrónica para crear proyectos.</label>
+          <label><input type="radio" name="p3" value="D" /> D) Un motor eléctrico.</label>
+        </div>
+        <div class="pregunta">
+          <p>4. ¿Cuál es la función principal de Arduino UNO en nuestro robot?</p>
+          <label><input type="radio" name="p4" value="A" required /> A) Funcionar como el cerebro del robot.</label>
+          <label><input type="radio" name="p4" value="B" /> B) Servir como una rueda.</label>
+          <label><input type="radio" name="p4" value="C" /> C) Almacenar energía eléctrica.</label>
+          <label><input type="radio" name="p4" value="D" /> D) Producir movimiento por sí solo.</label>
+        </div>
+        <div class="pregunta">
+          <p>5. ¿Para qué sirve la entrada USB de Arduino?</p>
+          <label><input type="radio" name="p5" value="A" required /> A) Para conectar motores.</label>
+          <label><input type="radio" name="p5" value="B" /> B) Para conectar Arduino a la computadora.</label>
+          <label><input type="radio" name="p5" value="C" /> C) Para medir resistencia.</label>
+          <label><input type="radio" name="p5" value="D" /> D) Para conectar las ruedas.</label>
+        </div>
+        <div class="pregunta">
+          <p>6. ¿Qué función tiene el botón RESET?</p>
+          <label><input type="radio" name="p6" value="A" required /> A) Aumentar la velocidad.</label>
+          <label><input type="radio" name="p6" value="B" /> B) Apagar los motores.</label>
+          <label><input type="radio" name="p6" value="C" /> C) Reiniciar la tarjeta Arduino.</label>
+          <label><input type="radio" name="p6" value="D" /> D) Aumentar el voltaje.</label>
+        </div>
+        <div class="pregunta">
+          <p>7. ¿Qué significa GND?</p>
+          <label><input type="radio" name="p7" value="A" required /> A) Conexión negativa o tierra.</label>
+          <label><input type="radio" name="p7" value="B" /> B) Conexión positiva.</label>
+          <label><input type="radio" name="p7" value="C" /> C) Entrada USB.</label>
+          <label><input type="radio" name="p7" value="D" /> D) Puerto de programación.</label>
+        </div>
+        <div class="pregunta">
+          <p>8. ¿Cuántos voltios proporciona el pin 5V?</p>
+          <label><input type="radio" name="p8" value="A" required /> A) 3.3 voltios.</label>
+          <label><input type="radio" name="p8" value="B" /> B) 12 voltios.</label>
+          <label><input type="radio" name="p8" value="C" /> C) 9 voltios.</label>
+          <label><input type="radio" name="p8" value="D" /> D) 5 voltios.</label>
+        </div>
+
+        <button type="submit">Enviar y Calcular Puntaje</button>
+      </form>
+    </div>
+    
+    <div id="mensaje"></div>
+    <div id="puntaje"></div>
+
+    <script>
+      function mostrarExamen() {
+        document.getElementById('pantallaTeoria').style.display = 'none';
+        document.getElementById('pantallaExamen').style.display = 'block';
+        window.scrollTo(0, 0);
+      }
+
+      const respuestasCorrectas = { p1: 'B', p2: 'A', p3: 'C', p4: 'A', p5: 'B', p6: 'C', p7: 'A', p8: 'D' };
+      const form = document.getElementById('examenForm');
+      const mensaje = document.getElementById('mensaje');
+      const puntajeDiv = document.getElementById('puntaje');
+      
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const respuestasAlumno = Object.fromEntries(formData);
+        let correctas = 0;
+        const total = Object.keys(respuestasCorrectas).length;
+        
+        for (const [pregunta, correcta] of Object.entries(respuestasCorrectas)) {
+          if (respuestasAlumno[pregunta] === correcta) correctas++;
+        }
+        const notaFinal = (correctas / total) * 20;
+        
+        puntajeDiv.style.display = 'block';
+        puntajeDiv.textContent = `🎯 Puntaje: ${correctas} de ${total} correctas. Nota: ${notaFinal.toFixed(1)} / 20`;
+        
+        const BACKEND_URL = 'https://backend-robotica.onrender.com/guardar';
+        mensaje.textContent = 'Enviando...';
+        mensaje.style.color = '#0d47a1';
+        try {
+          const res = await fetch(BACKEND_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ alumno: 'Estudiante', tema: 'Tema 1', respuestas: respuestasAlumno, nota: notaFinal })
+          });
+          if (res.ok) {
+            mensaje.textContent = '✅ Respuestas guardadas.';
+            mensaje.style.color = 'green';
+            form.reset();
+          }
+        } catch (err) {
+          mensaje.textContent = '❌ Error al guardar en el servidor.';
+          mensaje.style.color = '#d32f2f';
+        }
+      });
+    </script>
   </body>
 </html>

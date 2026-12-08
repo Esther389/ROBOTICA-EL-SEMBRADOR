@@ -1,5 +1,5 @@
 ---
-// Lógica del servidor
+// Tema 3
 ---
 <html lang="es">
   <head>
@@ -17,13 +17,13 @@
       .pregunta p { font-weight: bold; margin-top: 0; color: #333; font-size: 1.05em; }
       label { display: block; margin: 8px 0; cursor: pointer; padding: 5px; border-radius: 5px; }
       label:hover { background: #f0f4ff; }
-      button { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: bold; }
-      button:hover { background: #1565c0; }
+      .btn-ingresar { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 20px; border-radius: 8px; cursor: pointer; display: block; margin: 30px auto; width: 80%; font-weight: bold; box-shadow: 0 4px 6px rgba(25, 118, 210, 0.3); transition: background 0.3s; }
+      .btn-ingresar:hover { background: #1565c0; }
+      button[type="submit"] { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: bold; }
+      button[type="submit"]:hover { background: #1565c0; }
       .volver { display: inline-block; margin-bottom: 20px; color: #0d47a1; text-decoration: none; font-weight: bold; }
       #mensaje { margin-top: 20px; font-weight: bold; text-align: center; font-size: 1.2em; }
       #puntaje { text-align: center; font-size: 1.5em; font-weight: bold; color: #0d47a1; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.8); border-radius: 10px; display: none; }
-      .btn-advertencia { background: #d32f2f !important; font-size: 20px !important; }
-      .btn-advertencia:hover { background: #b71c1c !important; }
     </style>
   </head>
   <body>
@@ -35,17 +35,5 @@
     <a href="/" class="volver">← Volver al menú</a>
     <h1>🤖 Tema 3: Guía Básica para Soldar</h1>
 
-    <div class="retro">
-      <h2>📚 Retroalimentación</h2>
-      <p><strong>¿Qué es soldar?</strong> Es unir dos piezas metálicas utilizando un material que se derrite con el calor.</p>
-      <p><strong>Materiales para soldar:</strong> Cautín, Estaño, Pasta para soldar.</p>
-      <p><strong>Recomendación:</strong> El cautín alcanza temperaturas elevadas, manipularlo con cuidado y bajo supervisión.</p>
-    </div>
-
-    <div id="botonIngresar" style="text-align: center; margin-top: 30px;">
-      <p style="color: #d32f2f; font-weight: bold; margin-bottom: 15px;">⚠️ Advertencia: Una vez que ingreses al examen, no podrás volver atrás a ver la teoría.</p>
-      <button onclick="ingresarExamen()" class="btn-advertencia">Ingresar al Examen</button>
-    </div>
-
-    <div id="contenedorExamen" style="display: none;">
-      <h2>📝 Preguntas de repaso
+    <!-- PANTALLA 1: RETROALIMENTACIÓN -->
+    <div id="pantallaTeoria">
