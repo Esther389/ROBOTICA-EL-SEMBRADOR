@@ -5,7 +5,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tema 3: Guía para Soldar - Fundación El Sembrador</title>
+    <title>Guía para Soldar - Fundación El Sembrador</title>
     <style>
       body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%); min-height: 100vh; }
       .header-info { text-align: right; margin-bottom: 20px; padding: 10px; background: rgba(255,255,255,0.7); border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
@@ -28,17 +28,17 @@
   </head>
   <body>
     <div class="header-info">
-      <h3>Fundación El Sembrador</h3>
+      <h3>FUNDACION EL SEMBRADORr</h3>
       <p>Univ. Quispe Pacci Esther</p>
     </div>
 
     <a href="/" class="volver">← Volver al menú</a>
-    <h1>🤖 Tema 3: Guía Básica para Soldar</h1>
+    <h1> Guía Básica para Soldar</h1>
 
     <!-- PANTALLA 1: RETROALIMENTACIÓN -->
     <div id="pantallaTeoria">
       <div class="retro">
-        <h2>📚 Retroalimentación</h2>
+        <h2> Retroalimentación</h2>
         <p><strong>¿Qué es soldar?</strong> Es unir dos piezas metálicas utilizando un material que se derrite con el calor.</p>
         <p><strong>Materiales para soldar:</strong> Cautín, Estaño, Pasta para soldar.</p>
         <p><strong>Recomendación:</strong> El cautín alcanza temperaturas elevadas, manipularlo con cuidado y bajo supervisión.</p>
@@ -52,7 +52,7 @@
 
     <!-- PANTALLA 2: EXAMEN -->
     <div id="pantallaExamen" style="display: none;">
-      <h2>📝 Preguntas de repaso</h2>
+      <h2> EXAMEN</h2>
       <form id="examenForm">
         <div class="pregunta">
           <p>17. ¿Qué herramienta utilizamos para soldar?</p>
@@ -134,12 +134,12 @@
             body: JSON.stringify({ alumno: 'Estudiante', tema: 'Tema 3', respuestas: respuestasAlumno, nota: notaFinal })
           });
           if (res.ok) {
-            mensaje.textContent = '✅ Respuestas guardadas.';
+            mensaje.textContent = ' Respuestas guardadas.';
             mensaje.style.color = 'green';
             form.reset();
           }
         } catch (err) {
-          mensaje.textContent = '❌ Error al guardar en el servidor.';
+          mensaje.textContent = ' Error al guardar en el servidor.';
           mensaje.style.color = '#d32f2f';
         }
       });
