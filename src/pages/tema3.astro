@@ -37,3 +37,112 @@
 
     <!-- PANTALLA 1: RETROALIMENTACIÓN -->
     <div id="pantallaTeoria">
+      <div class="retro">
+        <h2>📚 Retroalimentación</h2>
+        <p><strong>¿Qué es soldar?</strong> Es unir dos piezas metálicas utilizando un material que se derrite con el calor.</p>
+        <p><strong>Materiales para soldar:</strong> Cautín, Estaño, Pasta para soldar.</p>
+        <p><strong>Recomendación:</strong> El cautín alcanza temperaturas elevadas, manipularlo con cuidado y bajo supervisión.</p>
+      </div>
+      
+      <p style="text-align: center; color: #d32f2f; font-weight: bold; margin-top: 20px;">
+        ⚠️ Al entrar al repaso, ya no podrás volver a esta pantalla.
+      </p>
+      <button class="btn-ingresar" onclick="mostrarExamen()">Ingresar al Repaso</button>
+    </div>
+
+    <!-- PANTALLA 2: EXAMEN -->
+    <div id="pantallaExamen" style="display: none;">
+      <h2>📝 Preguntas de repaso</h2>
+      <form id="examenForm">
+        <div class="pregunta">
+          <p>17. ¿Qué herramienta utilizamos para soldar?</p>
+          <label><input type="radio" name="p17" value="A" required /> A) Destornillador.</label>
+          <label><input type="radio" name="p17" value="B" /> B) Cautín.</label>
+          <label><input type="radio" name="p17" value="C" /> C) Multímetro.</label>
+          <label><input type="radio" name="p17" value="D" /> D) Protoboard.</label>
+        </div>
+        <div class="pregunta">
+          <p>18. ¿Qué material utilizamos para unir los cables mediante soldadura?</p>
+          <label><input type="radio" name="p18" value="A" required /> A) Plástico.</label>
+          <label><input type="radio" name="p18" value="B" /> B) Madera.</label>
+          <label><input type="radio" name="p18" value="C" /> C) Estaño.</label>
+          <label><input type="radio" name="p18" value="D" /> D) Papel.</label>
+        </div>
+        <div class="pregunta">
+          <p>19. ¿Para qué sirve el cautín?</p>
+          <label><input type="radio" name="p19" value="A" required /> A) Para medir voltaje.</label>
+          <label><input type="radio" name="p19" value="B" /> B) Para programar Arduino.</label>
+          <label><input type="radio" name="p19" value="C" /> C) Para cortar cables.</label>
+          <label><input type="radio" name="p19" value="D" /> D) Para generar calor y derretir el estaño.</label>
+        </div>
+        <div class="pregunta">
+          <p>20. ¿Para qué sirve la pasta para soldar?</p>
+          <label><input type="radio" name="p20" value="A" required /> A) Para ayudar a realizar una buena soldadura.</label>
+          <label><input type="radio" name="p20" value="B" /> B) Para aumentar el voltaje.</label>
+          <label><input type="radio" name="p20" value="C" /> C) Para conectar motores.</label>
+          <label><input type="radio" name="p20" value="D" /> D) Para medir corriente.</label>
+        </div>
+        <div class="pregunta">
+          <p>21. ¿Qué debemos hacer al utilizar el cautín?</p>
+          <label><input type="radio" name="p21" value="A" required /> A) Tocarlo para comprobar su temperatura.</label>
+          <label><input type="radio" name="p21" value="B" /> B) Utilizarlo sin supervisión.</label>
+          <label><input type="radio" name="p21" value="C" /> C) Manipularlo con cuidado porque alcanza temperaturas elevadas.</label>
+          <label><input type="radio" name="p21" value="D" /> D) Dejarlo encendido sobre la mesa.</label>
+        </div>
+
+        <button type="submit">Enviar y Calcular Puntaje</button>
+      </form>
+    </div>
+    
+    <div id="mensaje"></div>
+    <div id="puntaje"></div>
+
+    <script>
+      function mostrarExamen() {
+        document.getElementById('pantallaTeoria').style.display = 'none';
+        document.getElementById('pantallaExamen').style.display = 'block';
+        window.scrollTo(0, 0);
+      }
+
+      const respuestasCorrectas = { p17: 'B', p18: 'C', p19: 'D', p20: 'A', p21: 'C' };
+      const form = document.getElementById('examenForm');
+      const mensaje = document.getElementById('mensaje');
+      const puntajeDiv = document.getElementById('puntaje');
+      
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const respuestasAlumno = Object.fromEntries(formData);
+        let correctas = 0;
+        const total = Object.keys(respuestasCorrectas).length;
+        
+        for (const [pregunta, correcta] of Object.entries(respuestasCorrectas)) {
+          if (respuestasAlumno[pregunta] === correcta) correctas++;
+        }
+        const notaFinal = (correctas / total) * 20;
+        
+        puntajeDiv.style.display = 'block';
+        puntajeDiv.textContent = `🎯 Puntaje: ${correctas} de ${total} correctas. Nota: ${notaFinal.toFixed(1)} / 20`;
+        
+        const BACKEND_URL = 'https://backend-robotica.onrender.com/guardar';
+        mensaje.textContent = 'Enviando...';
+        mensaje.style.color = '#0d47a1';
+        try {
+          const res = await fetch(BACKEND_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ alumno: 'Estudiante', tema: 'Tema 3', respuestas: respuestasAlumno, nota: notaFinal })
+          });
+          if (res.ok) {
+            mensaje.textContent = '✅ Respuestas guardadas.';
+            mensaje.style.color = 'green';
+            form.reset();
+          }
+        } catch (err) {
+          mensaje.textContent = '❌ Error al guardar en el servidor.';
+          mensaje.style.color = '#d32f2f';
+        }
+      });
+    </script>
+  </body>
+</html>
