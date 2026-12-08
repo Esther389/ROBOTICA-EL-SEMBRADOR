@@ -1,133 +1,153 @@
 ---
-// Tema 4
+// Lógica del servidor
 ---
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tema 4: Multímetro</title>
+    <title>Tema 2: Electrónica Básica - Fundación El Sembrador</title>
     <style>
-      body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f4f6f8; }
-      h1, h2 { color: #1a3d6d; }
-      .retro { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid #1a3d6d; }
-      .pregunta { background: white; padding: 15px 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-      .pregunta p { font-weight: bold; margin-top: 0; }
-      label { display: block; margin: 5px 0; cursor: pointer; }
-      button { background: #1a3d6d; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 6px; cursor: pointer; margin-top: 10px; }
-      button:hover { background: #0f2a4d; }
-      .volver { display: inline-block; margin-bottom: 20px; color: #1a3d6d; text-decoration: none; font-weight: bold; }
-      #mensaje { margin-top: 15px; font-weight: bold; }
+      body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%); min-height: 100vh; }
+      .header-info { text-align: right; margin-bottom: 20px; padding: 10px; background: rgba(255,255,255,0.7); border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+      .header-info h3 { margin: 0; color: #0d47a1; font-size: 1.1em; }
+      .header-info p { margin: 2px 0 0; color: #1565c0; font-size: 0.9em; }
+      h1, h2 { color: #0d47a1; text-align: center; }
+      .retro { background: white; padding: 20px; border-radius: 12px; margin-bottom: 25px; border-left: 6px solid #1976d2; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+      .pregunta { background: white; padding: 20px; margin-bottom: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: transform 0.2s; }
+      .pregunta:hover { transform: translateY(-2px); }
+      .pregunta p { font-weight: bold; margin-top: 0; color: #333; font-size: 1.05em; }
+      label { display: block; margin: 8px 0; cursor: pointer; padding: 5px; border-radius: 5px; transition: background 0.2s; }
+      label:hover { background: #f0f4ff; }
+      button { background: #1976d2; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: bold; box-shadow: 0 4px 6px rgba(25, 118, 210, 0.3); transition: background 0.3s; }
+      button:hover { background: #1565c0; }
+      .volver { display: inline-block; margin-bottom: 20px; color: #0d47a1; text-decoration: none; font-weight: bold; }
+      #mensaje { margin-top: 20px; font-weight: bold; text-align: center; font-size: 1.2em; }
+      #puntaje { text-align: center; font-size: 1.5em; font-weight: bold; color: #0d47a1; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.8); border-radius: 10px; display: none; }
     </style>
   </head>
   <body>
+    <div class="header-info">
+      <h3>Fundación El Sembrador</h3>
+      <p>Univ. Quispe Pacci Esther</p>
+    </div>
+
     <a href="/" class="volver">← Volver al menú</a>
-    <h1>Tema 4: Multímetro</h1>
+    <h1>🤖 Tema 2: Electrónica Básica</h1>
 
     <div class="retro">
       <h2>📚 Retroalimentación</h2>
-      <p><strong>¿Qué es un multímetro?</strong> Es una herramienta que permite medir diferentes magnitudes eléctricas, como voltaje, corriente y resistencia.</p>
-      <p><strong>Tipos de multímetro:</strong> Digital (muestra los resultados mediante números en una pantalla). Analógico (muestra los resultados mediante una aguja).</p>
-      <p><strong>Conectores inferiores:</strong> COM (aquí conectamos la punta negra). VΩ (aquí conectamos la punta roja para medir voltaje, resistencia y otras funciones). 10A (se utiliza para medir corrientes elevadas).</p>
-      <p><strong>Botones principales:</strong> SEL (seleccionar funciones alternativas). REL (mediciones relativas). HOLD (mantiene fijo el número en pantalla). Iluminación (ver la pantalla en lugares oscuros).</p>
+      <p><strong>¿Qué es la electrónica?</strong> Es la rama de la física que estudia y trabaja con componentes y circuitos eléctricos para controlar la electricidad y producir diferentes funciones.</p>
+      <p><strong>¿Qué es la energía?</strong> Es la capacidad que tienen los objetos o sustancias para realizar un trabajo o producir cambios.</p>
+      <p><strong>¿Qué es un protoboard?</strong> Es una placa con pequeños orificios que permite armar y probar circuitos electrónicos sin necesidad de soldar.</p>
+      <p><strong>¿Qué es un LED?</strong> Es un componente electrónico que emite luz cuando pasa corriente eléctrica a través de él. (Ánodo +, Cátodo -).</p>
+      <p><strong>¿Qué es una resistencia eléctrica?</strong> Es un componente que se opone al paso de la corriente eléctrica. Su unidad es el ohmio (Ω).</p>
     </div>
 
     <h2>📝 Preguntas de repaso</h2>
     <form id="examenForm">
-      <!-- Pregunta 22 -->
       <div class="pregunta">
-        <p>22. ¿Para qué sirve el multímetro?</p>
-        <label><input type="radio" name="p22" value="A" required /> A) Para soldar cables.</label>
-        <label><input type="radio" name="p22" value="B" /> B) Para medir magnitudes eléctricas.</label>
-        <label><input type="radio" name="p22" value="C" /> C) Para programar robots.</label>
-        <label><input type="radio" name="p22" value="D" /> D) Para fabricar motores.</label>
+        <p>9. ¿Qué estudia la electrónica?</p>
+        <label><input type="radio" name="p9" value="A" required /> A) Los animales.</label>
+        <label><input type="radio" name="p9" value="B" /> B) Los componentes y circuitos electrónicos.</label>
+        <label><input type="radio" name="p9" value="C" /> C) La agricultura.</label>
+        <label><input type="radio" name="p9" value="D" /> D) Los deportes.</label>
       </div>
-      <!-- Pregunta 23 -->
       <div class="pregunta">
-        <p>23. ¿Qué tipo de multímetro utiliza una pantalla con números?</p>
-        <label><input type="radio" name="p23" value="A" required /> A) Analógico.</label>
-        <label><input type="radio" name="p23" value="B" /> B) Mecánico.</label>
-        <label><input type="radio" name="p23" value="C" /> C) Digital.</label>
-        <label><input type="radio" name="p23" value="D" /> D) Manual.</label>
+        <p>10. ¿Qué es la energía?</p>
+        <label><input type="radio" name="p10" value="A" required /> A) La capacidad de realizar un trabajo o producir cambios.</label>
+        <label><input type="radio" name="p10" value="B" /> B) Un tipo de cable.</label>
+        <label><input type="radio" name="p10" value="C" /> C) Una herramienta de soldadura.</label>
+        <label><input type="radio" name="p10" value="D" /> D) Un componente de Arduino.</label>
       </div>
-      <!-- Pregunta 24 -->
       <div class="pregunta">
-        <p>24. ¿Qué tipo de multímetro utiliza una aguja?</p>
-        <label><input type="radio" name="p24" value="A" required /> A) Digital.</label>
-        <label><input type="radio" name="p24" value="B" /> B) Analógico.</label>
-        <label><input type="radio" name="p24" value="C" /> C) Automático.</label>
-        <label><input type="radio" name="p24" value="D" /> D) Electrónico USB.</label>
+        <p>11. ¿Para qué sirve el protoboard?</p>
+        <label><input type="radio" name="p11" value="A" required /> A) Para soldar permanentemente los componentes.</label>
+        <label><input type="radio" name="p11" value="B" /> B) Para programar motores.</label>
+        <label><input type="radio" name="p11" value="C" /> C) Para armar y probar circuitos sin soldar.</label>
+        <label><input type="radio" name="p11" value="D" /> D) Para medir la velocidad.</label>
       </div>
-      <!-- Pregunta 25 -->
       <div class="pregunta">
-        <p>25. ¿Dónde conectamos la punta negra del multímetro?</p>
-        <label><input type="radio" name="p25" value="A" required /> A) En 10A.</label>
-        <label><input type="radio" name="p25" value="B" /> B) En VΩ.</label>
-        <label><input type="radio" name="p25" value="C" /> C) En COM.</label>
-        <label><input type="radio" name="p25" value="D" /> D) En 5V.</label>
+        <p>12. ¿Qué significa LED?</p>
+        <label><input type="radio" name="p12" value="A" required /> A) Luz Electrónica Digital.</label>
+        <label><input type="radio" name="p12" value="B" /> B) Diodo Emisor de Luz.</label>
+        <label><input type="radio" name="p12" value="C" /> C) Dispositivo Eléctrico Directo.</label>
+        <label><input type="radio" name="p12" value="D" /> D) Diodo de Energía.</label>
       </div>
-      <!-- Pregunta 26 -->
       <div class="pregunta">
-        <p>26. ¿Dónde conectamos la punta roja para medir voltaje y resistencia?</p>
-        <label><input type="radio" name="p26" value="A" required /> A) En COM.</label>
-        <label><input type="radio" name="p26" value="B" /> B) En VΩ.</label>
-        <label><input type="radio" name="p26" value="C" /> C) En GND.</label>
-        <label><input type="radio" name="p26" value="D" /> D) En USB.</label>
+        <p>13. ¿Cuál es el terminal positivo de un LED?</p>
+        <label><input type="radio" name="p13" value="A" required /> A) Cátodo.</label>
+        <label><input type="radio" name="p13" value="B" /> B) GND.</label>
+        <label><input type="radio" name="p13" value="C" /> C) Ánodo.</label>
+        <label><input type="radio" name="p13" value="D" /> D) Tierra.</label>
       </div>
-      <!-- Pregunta 27 -->
       <div class="pregunta">
-        <p>27. ¿Para qué sirve la entrada 10A?</p>
-        <label><input type="radio" name="p27" value="A" required /> A) Para medir corrientes elevadas.</label>
-        <label><input type="radio" name="p27" value="B" /> B) Para conectar Arduino.</label>
-        <label><input type="radio" name="p27" value="C" /> C) Para medir únicamente temperatura.</label>
-        <label><input type="radio" name="p27" value="D" /> D) Para encender un LED.</label>
+        <p>14. ¿Cuál es el terminal negativo de un LED?</p>
+        <label><input type="radio" name="p14" value="A" required /> A) Ánodo.</label>
+        <label><input type="radio" name="p14" value="B" /> B) Cátodo.</label>
+        <label><input type="radio" name="p14" value="C" /> C) VIN.</label>
+        <label><input type="radio" name="p14" value="D" /> D) 5V.</label>
       </div>
-      <!-- Pregunta 28 -->
       <div class="pregunta">
-        <p>28. ¿Qué función tiene el botón HOLD?</p>
-        <label><input type="radio" name="p28" value="A" required /> A) Reiniciar el multímetro.</label>
-        <label><input type="radio" name="p28" value="B" /> B) Cambiar la batería.</label>
-        <label><input type="radio" name="p28" value="C" /> C) Mantener fijo el valor de la pantalla.</label>
-        <label><input type="radio" name="p28" value="D" /> D) Aumentar el voltaje.</label>
+        <p>15. ¿Para qué sirve una resistencia eléctrica?</p>
+        <label><input type="radio" name="p15" value="A" required /> A) Para producir luz.</label>
+        <label><input type="radio" name="p15" value="B" /> B) Para generar movimiento.</label>
+        <label><input type="radio" name="p15" value="C" /> C) Para almacenar electricidad.</label>
+        <label><input type="radio" name="p15" value="D" /> D) Para limitar el paso de corriente eléctrica.</label>
       </div>
-      <!-- Pregunta 29 -->
       <div class="pregunta">
-        <p>29. ¿Qué función tiene el botón SEL?</p>
-        <label><input type="radio" name="p29" value="A" required /> A) Apagar el multímetro.</label>
-        <label><input type="radio" name="p29" value="B" /> B) Seleccionar funciones alternativas.</label>
-        <label><input type="radio" name="p29" value="C" /> C) Medir temperatura únicamente.</label>
-        <label><input type="radio" name="p29" value="D" /> D) Reiniciar el instrumento.</label>
+        <p>16. ¿En qué unidad se mide la resistencia eléctrica?</p>
+        <label><input type="radio" name="p16" value="A" required /> A) Voltios.</label>
+        <label><input type="radio" name="p16" value="B" /> B) Amperios.</label>
+        <label><input type="radio" name="p16" value="C" /> C) Ohmios.</label>
+        <label><input type="radio" name="p16" value="D" /> D) Metros.</label>
       </div>
 
-      <button type="submit">Enviar respuestas del Tema 4</button>
+      <button type="submit">Enviar y Calcular Puntaje</button>
     </form>
     <div id="mensaje"></div>
+    <div id="puntaje"></div>
 
     <script>
+      const respuestasCorrectas = {
+        p9: 'B', p10: 'A', p11: 'C', p12: 'B',
+        p13: 'C', p14: 'B', p15: 'D', p16: 'C'
+      };
       const form = document.getElementById('examenForm');
       const mensaje = document.getElementById('mensaje');
+      const puntajeDiv = document.getElementById('puntaje');
+      
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const formData = new FormData(form);
-        const respuestas = Object.fromEntries(formData);
+        const respuestasAlumno = Object.fromEntries(formData);
+        let correctas = 0;
+        const total = Object.keys(respuestasCorrectas).length;
         
-        // Aquí pondremos la URL de tu backend en Render más adelante
+        for (const [pregunta, correcta] of Object.entries(respuestasCorrectas)) {
+          if (respuestasAlumno[pregunta] === correcta) correctas++;
+        }
+        const notaFinal = (correctas / total) * 20;
+        
+        puntajeDiv.style.display = 'block';
+        puntajeDiv.textContent = `🎯 Puntaje: ${correctas} de ${total} correctas. Nota: ${notaFinal.toFixed(1)} / 20`;
+        
         const BACKEND_URL = 'https://backend-robotica.onrender.com/guardar';
-        
         mensaje.textContent = 'Enviando...';
+        mensaje.style.color = '#0d47a1';
         try {
           const res = await fetch(BACKEND_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ alumno: 'Estudiante', tema: 'Tema 4', respuestas })
+            body: JSON.stringify({ alumno: 'Estudiante', tema: 'Tema 2', respuestas: respuestasAlumno, nota: notaFinal })
           });
           if (res.ok) {
-            mensaje.textContent = '✅ Respuestas guardadas correctamente.';
+            mensaje.textContent = '✅ Respuestas guardadas.';
             mensaje.style.color = 'green';
             form.reset();
           }
         } catch (err) {
-          mensaje.textContent = '❌ Error al conectar con el servidor.';
-          mensaje.style.color = 'red';
+          mensaje.textContent = '❌ Error al guardar en el servidor.';
+          mensaje.style.color = '#d32f2f';
         }
       });
     </script>
