@@ -1,3 +1,6 @@
+---
+// Página principal
+---
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -7,7 +10,7 @@
       body {
         margin: 0;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        /* Asegúrate de tener una imagen llamada 'fondo.jpg' en la carpeta 'public' */
+        /* Imagen de fondo con capa azul semitransparente */
         background-image: linear-gradient(rgba(13, 71, 161, 0.75), rgba(13, 71, 161, 0.75)), url('/fondo.jpg');
         background-size: cover;
         background-position: center;
@@ -20,14 +23,44 @@
         text-align: center;
         color: white;
       }
-      h1 { font-size: 3em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-      p { font-size: 1.2em; margin-bottom: 40px; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
-      .menu { display: flex; flex-direction: column; gap: 15px; width: 90%; max-width: 400px; }
-      a { background: rgba(255, 255, 255, 0.9); color: #0d47a1; padding: 15px; text-decoration: none; font-weight: bold; border-radius: 8px; font-size: 1.1em; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
-      a:hover { background: #1976d2; color: white; transform: scale(1.05); }
-      .header-info { position: absolute; top: 20px; right: 20px; text-align: right; background: rgba(255,255,255,0.85); padding: 10px 15px; border-radius: 8px; color: #0d47a1; }
+      h1 { font-size: 3em; margin-bottom: 40px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+      
+      .menu { display: flex; flex-direction: column; gap: 20px; width: 90%; max-width: 400px; }
+      
+      /* Estilo de los botones transparentes (Efecto Cristal) */
+      a { 
+        background: rgba(255, 255, 255, 0.15); 
+        backdrop-filter: blur(10px); 
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white; 
+        padding: 18px; 
+        text-decoration: none; 
+        font-weight: bold; 
+        border-radius: 12px; 
+        font-size: 1.1em; 
+        transition: all 0.3s ease; 
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2); 
+      }
+      a:hover { 
+        background: rgba(255, 255, 255, 0.3); 
+        transform: scale(1.03); 
+      }
+      
+      /* Encabezado con los datos de la fundación */
+      .header-info { 
+        position: absolute; 
+        top: 20px; 
+        right: 20px; 
+        text-align: right; 
+        background: rgba(255,255,255,0.85); 
+        padding: 10px 15px; 
+        border-radius: 8px; 
+        color: #0d47a1; 
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      }
       .header-info h3 { margin: 0; font-size: 1em; }
-      .header-info p { margin: 2px 0 0; font-size: 0.8em; text-shadow: none; }
+      .header-info p { margin: 2px 0 0; font-size: 0.8em; }
     </style>
   </head>
   <body>
@@ -36,13 +69,12 @@
       <p>Univ. Quispe Pacci Esther</p>
     </div>
 
-    <h1>CURSO DE  ROBÓTICA</h1>
-    <p>Selecciona un tema para estudiar y responder el examen:</p>
+    <h1>CURSO DE ROBÓTICA</h1>
     
     <div class="menu">
       <a href="/tema1">Introducción a la Robótica</a>
-      <a href="/tema2"> Electrónica Básica</a>
-      <a href="/tema3"> Guía Básica para Soldar</a>
+      <a href="/tema2">Electrónica Básica</a>
+      <a href="/tema3">Guía Básica para Soldar</a>
     </div>
   </body>
 </html>
